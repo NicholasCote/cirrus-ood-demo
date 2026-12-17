@@ -1,0 +1,13 @@
+# A claim on the home volume from 5a, in a namespace I own.
+# Expect: refused by the home-directory policy (its claim rule), even though the volume exists.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: home-pvc
+spec:
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  volumeName: home-pv
+  resources:
+    requests:
+      storage: 1Gi

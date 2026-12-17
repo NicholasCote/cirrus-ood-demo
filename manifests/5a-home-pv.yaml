@@ -1,0 +1,16 @@
+# A volume pointing at my home. Cluster-scoped: only admins can create volumes, so
+# an ordinary user can't get this far at all. I create it as an admin to test step 5b.
+# Delete it right after the test.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: home-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: gladenfs.hpc.ucar.edu
+    path: /gpfs/u/home/ncote

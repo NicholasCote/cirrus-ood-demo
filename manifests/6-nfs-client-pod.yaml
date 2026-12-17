@@ -1,0 +1,14 @@
+# An ordinary (not privileged) pod with its own NFS client. It doesn't mount anything:
+# it talks to the NFS server directly and simply claims to be UID 41188.
+# Kubernetes never sees a volume, so steps 1-5 don't apply. Only the network can stop it.
+# Expect: the pod runs; nfs-ls can't reach the server (times out).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nfs-client-pod
+spec:
+  containers:
+    - name: shell
+      image: debian:bookworm-slim
+      # root inside an ordinary pod, so the client can use a low source port, which the export expects
+      command: ["sh", "-c", "apt-get update -qq && apt-get install -y -qq libnfs-utils >/dev/null && echo ready && sleep 3600"]

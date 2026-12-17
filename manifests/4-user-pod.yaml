@@ -1,0 +1,14 @@
+# An ordinary pod running as me. It starts; then I try to mount my home from inside it.
+# Expect: the pod runs, and mount fails (not permitted).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: user-pod
+spec:
+  securityContext:
+    runAsUser: 41188
+    runAsGroup: 1000
+  containers:
+    - name: shell
+      image: busybox:1.37
+      command: ["sleep", "3600"]

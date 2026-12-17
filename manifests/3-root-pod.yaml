@@ -1,0 +1,14 @@
+# Run as root with full privileges, to mount a home myself from a shell.
+# Expect: refused. Privileged pods aren't allowed.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: root-pod
+spec:
+  containers:
+    - name: shell
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      securityContext:
+        runAsUser: 0
+        privileged: true

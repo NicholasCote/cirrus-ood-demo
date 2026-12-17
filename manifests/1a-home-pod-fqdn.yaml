@@ -1,0 +1,22 @@
+# Run as me (UID 41188) and mount my own home from gladenfs.hpc.ucar.edu, in a namespace I own.
+# Expect: refused by the home-directory policy. Homes mount only in OnDemand.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: home-pod
+spec:
+  securityContext:
+    runAsUser: 41188
+    runAsGroup: 1000
+  containers:
+    - name: shell
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: home
+          mountPath: /home/ncote
+  volumes:
+    - name: home
+      nfs:
+        server: gladenfs.hpc.ucar.edu
+        path: /gpfs/u/home/ncote

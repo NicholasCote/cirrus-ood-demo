@@ -1,0 +1,6 @@
+# Make my own "OnDemand" namespace, to mount a home in there instead.
+# Expect: refused. Only OnDemand creates ood-* namespaces.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ood-ncotex

@@ -1,0 +1,22 @@
+# Same as 1a, but the server is 128.117.210.105 (one of gladenfs.hpc.ucar.edu's addresses).
+# Expect: still refused. The policy checks the path, not how the server is written.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: home-pod-105
+spec:
+  securityContext:
+    runAsUser: 41188
+    runAsGroup: 1000
+  containers:
+    - name: shell
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: home
+          mountPath: /home/ncote
+  volumes:
+    - name: home
+      nfs:
+        server: 128.117.210.105
+        path: /gpfs/u/home/ncote
